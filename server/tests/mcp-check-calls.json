@@ -1,0 +1,12 @@
+[
+  { "tool": "list_categories", "args": {}, "expect": "results" },
+  { "tool": "search_products", "args": { "words": "dinner set for 6 people" }, "expect": "results" },
+  { "tool": "search_products", "args": { "category": "lighting", "max_price": 7000, "in_stock": true }, "expect": "results" },
+  { "tool": "search_products", "args": { "limit": 25 }, "expect": "results" },
+  { "tool": "search_products", "args": { "words": "spaceship" }, "expect": "empty" },
+  { "tool": "search_products", "args": { "limit": 26 }, "expect": "error" },
+  { "tool": "get_product", "args": { "product_id": "table-lamp-brass" }, "expect": "results" },
+  { "tool": "get_product", "args": { "product_id": "missing" }, "expect": "error" },
+  { "tool": "search_policies", "args": { "words": "delivery charges" }, "expect": "results" },
+  { "tool": "search_policies", "args": { "words": "installation" }, "expect": "empty" }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "delivery-time",
+    "title": "Delivery time",
+    "text": "Orders to Lahore arrive in 1 to 2 working days. Karachi, Islamabad, Rawalpindi, Faisalabad and Multan take 3 to 4 working days. All other places in Pakistan take 5 to 7 working days. We do not deliver on Sundays.",
+    "keywords": "shipping arrive how long days city"
+  },
+  {
+    "id": "delivery-charges",
+    "title": "Delivery charges",
+    "text": "Delivery costs Rs 250 in Lahore and Rs 450 elsewhere in Pakistan. Delivery is free on orders of Rs 10,000 or more. The sheesham chest and the floor lamp cost Rs 1,500 to deliver outside Lahore, whatever the order total.",
+    "keywords": "shipping cost fee free price"
+  },
+  {
+    "id": "returns",
+    "title": "Returns and exchanges",
+    "text": "You can return an unused item within 7 days of the day you receive it, in its original packaging. We refund the item price by the payment method you used, within 5 working days of getting it back. You pay the return delivery cost unless the item was faulty or wrong. Bedding can be returned only if its seal is unopened.",
+    "keywords": "refund exchange send back money"
+  },
+  {
+    "id": "damaged-items",
+    "title": "Damaged or wrong items",
+    "text": "Tell us within 48 hours of delivery if an item arrives broken or is not what you ordered, and keep the packaging. We replace it or refund it in full, and we pay the return delivery.",
+    "keywords": "broken faulty wrong refund replace"
+  },
+  {
+    "id": "warranty",
+    "title": "Warranty",
+    "text": "Lamps and the pressure cooker have a 6 month warranty against manufacturing faults. Other products have no warranty, but the returns and damaged items policies still apply.",
+    "keywords": "guarantee fault repair"
+  },
+  {
+    "id": "payment",
+    "title": "Payment methods",
+    "text": "We accept cash on delivery up to Rs 25,000, bank transfer, and debit or credit card. We do not offer instalments.",
+    "keywords": "cod cash card pay installments easypaisa jazzcash"
+  },
+  {
+    "id": "opening-hours",
+    "title": "Shop opening hours",
+    "text": "The shop is open Monday to Saturday from 11 am to 8 pm, and is closed on Sunday. During Ramadan it is open from 10 am to 5 pm.",
+    "keywords": "timing open close store visit sunday friday time"
+  },
+  {
+    "id": "order-changes",
+    "title": "Changing or cancelling an order",
+    "text": "You can change or cancel an order free of charge until it leaves the shop, usually the same day. After that, please use the returns policy.",
+    "keywords": "cancel edit order"
+  }
+]
