@@ -23,7 +23,7 @@ export default function ShopAssistant() {
         toolLabels={TOOL_LABELS}
         title="Ask Touseef Home"
         intro="What are you looking for?"
-        placeholder="Ask about products, delivery or returns"
+        placeholder="Ask about products or delivery"
         launcherLabel="Ask the shop assistant"
         footer={(
           <span>

@@ -2,7 +2,7 @@
 
 Touseef Home is a fictional demo shop. These results were run on a Mac on 26 and 27 December 2026.
 Answers from a real AI are in `evaluation.md`: Touseef asked all 15 by hand and reported 15 right. The answer text and the model used were not recorded.
-Not tested yet: a real deployment, free answers (they need a site key), and the part of the security test that needs a real AI model.
+Not working when tried: free answers (see the end). Not tested yet: the part of the security test that needs a real AI model.
 
 ## Python server
 
@@ -126,4 +126,28 @@ Run on 27 December 2026 on a copy of the project. Nothing was deployed.
 | MCP checker, through the website | 10/10 calls as expected, 0 design findings |
 | Security test, server part | 69/69 checks passed |
 
-**Only a real deployment can show:** that Vercel's build accepts the settings, how long the first answer takes after a quiet period, and how the visitor limit behaves when Vercel runs several copies.
+## The live site
+
+`https://touseef-home.vercel.app`, tested from a Mac on 27 December 2026.
+
+| Check | Result |
+|---|---|
+| Home, products, one product, policies | 200, in about half a second each |
+| `/health`, `/mcp` and `/categories`, which exist only on the Python server | 404, so the server is not public |
+| MCP checker, through the website | 10/10 calls as expected, 0 design findings |
+| Tool call time | 1.5 seconds for the first, about 0.3 for later ones |
+| A 20 KB request | Refused with 413 |
+| Requests one after another | Stopped after 60 in a minute, with 429 |
+| Made-up visitor addresses in the headers | Did not avoid the limit |
+| **80 requests, sent 10 at a time** | **None stopped** |
+| Home, products, one product and policies at 375 pixels wide | No sideways scrolling. The chat opens |
+
+**The visitor limit is weak against a burst.** The likely cause is that Vercel starts several copies of the server, and each copy counts alone. The tools only read fictional data, so this demo accepts it.
+
+**Not tested:** the first answer after a long quiet period, and a real phone.
+
+## Free answers
+
+Tried by Touseef in a browser on a Mac on 27 December 2026, with a site key. The chat answered "TensorPass is not answering right now. Try again in a moment." The SDK shows this text when TensorPass's own service returns a server error. The network response was not recorded.
+
+Other developers report the same message, with HTTP 503 and code `plan_unavailable`, in [tensorpass/aiconnect#1347](https://github.com/tensorpass/aiconnect/issues/1347). Some saw it on tensorpass.app too.

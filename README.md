@@ -4,7 +4,7 @@ A demo homeware shop with an AI shopping assistant. Visitors ask in English, Urd
 
 **The shop is fictional.** Its products, prices and policies are made up, and nothing is for sale.
 
-**Live demo:** not deployed yet. It runs on your own computer with the steps below.
+**Live demo:** [touseef-home.vercel.app](https://touseef-home.vercel.app)
 
 ![The home page of Touseef Home, with a demo notice at the top](docs/images/home.png)
 
@@ -115,17 +115,18 @@ Results on 26 and 27 December 2026, on a Mac:
 |---|---|
 | Python server tests | 51 of 51 passed |
 | Website tests | 7 of 7 passed |
-| TensorPass's MCP checker, through the website | 10 of 10 calls as expected, 0 design findings |
+| TensorPass's MCP checker, on the live site | 10 of 10 calls as expected, 0 design findings |
 | TensorPass's security test, chat guards and server | 174 of 174 checks passed |
 | TensorPass's security test, attacks on a real model | Not run |
 | 15 questions asked by hand in the chat | 15 right, as reported by the tester. Answer text and model not recorded |
+| 3 of them asked again on the live site, with ChatGPT | 2 right, 1 partly right. [Answers and screenshot](docs/evaluation.md) |
 
 Details: [test results](docs/test-results.md) and [the 15 questions](docs/evaluation.md).
 
 ## Known limits
 
-- It has not been hosted yet. The Vercel settings have been tested only on a Mac. Free answers have not been tested.
-- The rate limit of 60 requests a minute is counted in memory, so it is exact only while one copy of the server runs. Vercel may run several.
+- Free answers are off on the live site, so visitors connect their own AI account. With a site key on a Mac, the one question tried on 27 December 2026 got "TensorPass is not answering right now". Others report the same in [tensorpass/aiconnect#1347](https://github.com/tensorpass/aiconnect/issues/1347).
+- The rate limit of 60 requests a minute is counted in memory, so it is exact only while one copy of the server runs. On the live site, requests sent one after another stopped at 60, but none of 80 requests sent 10 at a time was stopped. A real shop would need one shared counter.
 - The address of each visitor is read from Vercel's own header. On any other host, all visitors share one limit until the relay is changed.
 - The assistant can still be wrong. Its answers depend on the AI account the visitor connects.
 - The catalogue is a fixed file. There is no basket, payment or order.
