@@ -83,8 +83,30 @@ def test_the_database_cannot_be_changed() -> None:
         build_database().execute("DELETE FROM products")
 
 
-def test_production_needs_a_secret(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("APP_ENV", "production")
+def test_with_a_secret_any_host_name_works_but_the_secret_is_still_needed(
+    relayed: TestClient,
+) -> None:
+    host = {"Host": "server.internal.example"}
+    assert relay(relayed, "1.1.1.1").post("tools/list", **host).status_code == 200
+    assert relay(relayed, "1.1.1.1", "wrong").post("tools/list", **host).status_code == 401
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [("APP_ENV", "production"), ("VERCEL_ENV", "production"), ("VERCEL_ENV", "preview")],
+)
+def test_a_hosted_server_needs_a_secret(
+    monkeypatch: pytest.MonkeyPatch, name: str, value: str
+) -> None:
+    monkeypatch.setenv(name, value)
     monkeypatch.setenv("RELAY_SECRET", "short")
     with pytest.raises(RuntimeError):
         load_settings()
+
+
+def test_page_links_use_the_hosted_address(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("SITE_URL", raising=False)
+    monkeypatch.setenv("VERCEL_PROJECT_PRODUCTION_URL", "shop.example")
+    assert load_settings().site_url == "https://shop.example"
+    monkeypatch.setenv("SITE_URL", "https://chosen.example/")
+    assert load_settings().site_url == "https://chosen.example"

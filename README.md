@@ -78,7 +78,20 @@ The pages work without an AI account. The chat needs one, because free answers r
 
 ### Settings
 
-`server/.env.example` and `web/.env.example` list every setting. When hosted, the server needs `APP_ENV=production` and a `RELAY_SECRET` of at least 32 characters, and the website needs the same secret. Never commit a filled-in env file.
+`server/.env.example` and `web/.env.example` list every setting. Never commit a filled-in env file.
+
+### Hosting on Vercel
+
+`vercel.json` runs both parts in one Vercel project with [Vercel Services](https://vercel.com/docs/services), which is in beta. Only the website is public. It reaches the private Python server through an address that Vercel puts in `BACKEND_URL`.
+
+| Setting in the Vercel project | Value |
+|---|---|
+| `RELAY_SECRET` | Required. At least 32 characters, from `openssl rand -hex 32`. Both parts read it |
+| `NEXT_PUBLIC_TENSORPASS_SITE_KEY` | Optional. Turns on free answers. Add it before a build |
+
+The server refuses to start without the secret. Page links use the project's main Vercel domain, unless `SITE_URL` is set.
+
+On any other host, also set `APP_ENV=production`, `SITE_URL` and `BACKEND_URL`.
 
 ## Tests
 
@@ -100,7 +113,7 @@ Results on 26 and 27 December 2026, on a Mac:
 
 | Check | Result |
 |---|---|
-| Python server tests | 47 of 47 passed |
+| Python server tests | 51 of 51 passed |
 | Website tests | 7 of 7 passed |
 | TensorPass's MCP checker, through the website | 10 of 10 calls as expected, 0 design findings |
 | TensorPass's security test, chat guards and server | 174 of 174 checks passed |
@@ -111,8 +124,8 @@ Details: [test results](docs/test-results.md) and [the 15 questions](docs/evalua
 
 ## Known limits
 
-- It has not been hosted yet, and free answers have not been tested.
-- The rate limit of 60 requests a minute is counted in memory, so it is exact only while one copy of the server runs.
+- It has not been hosted yet. The Vercel settings have been tested only on a Mac. Free answers have not been tested.
+- The rate limit of 60 requests a minute is counted in memory, so it is exact only while one copy of the server runs. Vercel may run several.
 - The address of each visitor is read from Vercel's own header. On any other host, all visitors share one limit until the relay is changed.
 - The assistant can still be wrong. Its answers depend on the AI account the visitor connects.
 - The catalogue is a fixed file. There is no basket, payment or order.

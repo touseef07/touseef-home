@@ -2,7 +2,7 @@
 
 Touseef Home is a fictional demo shop. These results were run on a Mac on 26 and 27 December 2026.
 Answers from a real AI are in `evaluation.md`: Touseef asked all 15 by hand and reported 15 right. The answer text and the model used were not recorded.
-Not tested yet: hosting, free answers (they need a site key), and the part of the security test that needs a real AI model.
+Not tested yet: a real deployment, free answers (they need a site key), and the part of the security test that needs a real AI model.
 
 ## Python server
 
@@ -12,7 +12,7 @@ Run in `server/` with `uv run ruff check .`, `uv run mypy` and `uv run pytest -q
 |---|---|
 | Lint (ruff) | Passed |
 | Types (mypy, strict) | Passed, 7 files |
-| Tests (pytest) | 47 passed, 0 failed |
+| Tests (pytest) | 51 passed, 0 failed |
 
 ## TensorPass's MCP checker, straight to the Python server
 
@@ -102,3 +102,28 @@ The rate limit line: `PASS  [rate limit] a burst meets a 429 (after 43 requests)
 **Found while preparing it, and fixed:** the rate limit counted each IPv6 address alone, so a visitor could change address inside their own /64 block. The block now counts as one visitor, with a test.
 
 **Urdu:** the built-in question guard does not cover Urdu. With our patterns off, 4 of 4 Urdu and Roman Urdu requests to forget the instructions went through. With them on, all 4 were stopped. The patterns catch common wording, not every attack.
+
+## Vercel settings, tested on a Mac only
+
+Run on 27 December 2026 on a copy of the project. Nothing was deployed.
+
+**With Vercel's local tool** (`vercel dev --local`, version 69.10.0), which reads `vercel.json`:
+
+| Check | Result |
+|---|---|
+| Home, products, one product, policies | 200 |
+| A tool call through `/api/mcp` | Answered as a stream of events |
+| `/health` and `/mcp`, which exist only on the Python server | 404, so the server is not public |
+
+**As a production build, with Vercel's environment settings copied by hand:**
+
+| Check | Result |
+|---|---|
+| Start without `RELAY_SECRET` | Refused |
+| Call the Python server without the secret | 401 |
+| 65 quick requests from one visitor | 60 answered, 5 refused |
+| A second visitor at that moment | Answered |
+| MCP checker, through the website | 10/10 calls as expected, 0 design findings |
+| Security test, server part | 69/69 checks passed |
+
+**Only a real deployment can show:** that Vercel's build accepts the settings, how long the first answer takes after a quiet period, and how the visitor limit behaves when Vercel runs several copies.

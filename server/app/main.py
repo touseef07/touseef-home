@@ -15,14 +15,19 @@ from app.settings import Settings, load_settings
 def create_app(settings: Settings) -> FastAPI:
     database = ShopDatabase()
     mcp_server = create_mcp_server(database, settings.site_url)
+    # The host check protects a server that has no secret, as on your own computer. With a secret,
+    # only the relay gets this far, and a hosted server's internal name is not known ahead.
+    transport_security = TransportSecuritySettings(
+        validate_host=not settings.relay_secret,
+        allowed_hosts=list(settings.allowed_hosts),
+        allowed_origins=[settings.site_url],
+    )
     # Stateless: each request stands alone. json_response stays off, so answers stream as events.
     mcp_app = mcp_server.streamable_http_app(
         streamable_http_path="/mcp",
         stateless_http=True,
         max_request_body_size=settings.max_body_bytes,
-        transport_security=TransportSecuritySettings(
-            allowed_hosts=list(settings.allowed_hosts), allowed_origins=[settings.site_url]
-        ),
+        transport_security=transport_security,
     )
 
     @asynccontextmanager
